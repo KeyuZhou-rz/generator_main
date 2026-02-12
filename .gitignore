@@ -1,0 +1,52 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ===== Model Weights & Large Files =====
+*.safetensors
+*.ckpt
+*.bin
+*.pt
+*.pth
+*.onnx
+!requirements*.txt
+
+# ===== Data & Outputs =====
+data/models/
+data/datasets/
+data/raw/
+data/processed/
+outputs/
+logs/
+
+# ===== Environment =====
+.env
+.venv/
+venv/
+env/
+
+# ===== Jupyter =====
+.ipynb_checkpoints/
+notebooks/*.html
+
+# ===== IDE =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== Weights & Biases =====
+wandb/
+
+# ===== Slurm Logs =====
+logs/slurm/

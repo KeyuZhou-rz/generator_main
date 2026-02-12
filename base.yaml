@@ -1,0 +1,73 @@
+# configs/base.yaml
+# FashionForge 全局默认配置
+# 使用方式：python scripts/generate.py spg.scale=3.0 models=juggernaut_xl
+
+defaults:
+  - models: sdxl_base
+  - _self_
+
+# ===== 全局 =====
+seed: 42
+device: cuda
+dtype: float16
+
+# ===== 生成参数 =====
+generation:
+  num_inference_steps: 25
+  cfg_scale: 7.5
+  width: 1024
+  height: 1024
+  preserve_aspect_ratio: true
+
+# ===== SPG 注入参数 =====
+spg:
+  enabled: true
+  scale: 2.5
+  injection_layers: 6
+  injection_start: 0.0
+  injection_end: 0.8
+  target_blocks: "up_blocks"
+  target_attn: "attn1"
+
+# ===== StyleID 参数（实验性） =====
+styleid:
+  enabled: false
+  query_preservation: true
+  initial_adain: true
+  adain_strength: 1.0
+  temperature: 1.5
+
+# ===== ControlNet =====
+controlnet:
+  scale: 0.6
+  preprocessor: canny
+  canny_low: 100
+  canny_high: 200
+
+# ===== 空间遮罩 =====
+masking:
+  enabled: true
+  target: "Upper-clothes"
+  blur_kernel: 5
+  expand_pixels: 10
+  feather_strength: 0.3
+
+# ===== Prompt =====
+prompt:
+  positive: "a model wearing a stylish garment, professional fashion photography, studio lighting"
+  negative: "low quality, blurry, deformed hands, extra fingers, watermark, text"
+
+# ===== 评估 =====
+eval:
+  clip_model: "ViT-L-14"
+  compute_fid: false
+  compute_lpips: true
+  compute_aesthetic: true
+
+# ===== 输出 =====
+output:
+  dir: outputs/${now:%Y%m%d_%H%M%S}
+  save_intermediates: true
+  save_config_snapshot: true
+  log_to_wandb: false
+  wandb_project: "fashionforge"
